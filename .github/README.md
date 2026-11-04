@@ -39,6 +39,8 @@ Ogni utente vede e modifica solo i propri dati. Il progetto è pensato per girar
 - **Calendario degli appelli.** Vista mensile in cui fissare, spostare o togliere un appello, registrare l'esito e creare nuovi esami al volo.
 - **Panoramica.** I prossimi tre appelli e i CFU ottenuti rispetto al totale del corso, appena entri.
 - **Import da JSON.** Porta dentro in un colpo gli esami già sostenuti o quelli ancora da fare, invece di inserirli uno a uno.
+- **Export dei dati.** Scarica dal profilo esami sostenuti, esami da sostenere o tutto il profilo in JSON, nello stesso formato dell'import e quindi reimportabile.
+- **Appelli nel tuo calendario.** Scarica gli appelli in programma come file iCalendar (.ics) da aprire in Google Calendar, Apple Calendar o Outlook.
 - **Catalogo condiviso.** Gli esami (nome + CFU) sono un catalogo comune: chi aggiunge "Analisi matematica I, 12 CFU" lo rende disponibile a tutti, ma voti e date restano privati.
 - **Pannello di amministrazione.** Statistiche del sito, gestione degli utenti (ruolo, chiusura delle sessioni, cancellazione) e del catalogo, con unione dei doppioni.
 - **Italiano e inglese.** Interfaccia completa nelle due lingue, con selettore sempre visibile.
@@ -120,6 +122,7 @@ L'autenticazione è scritta senza librerie esterne, usando solo `node:crypto`.
 - **Password:** hash scrypt con salt casuale, confronto a tempo costante. Il login impiega lo stesso tempo anche quando l'email non esiste, così non rivela chi è registrato.
 - **Sessioni:** token casuale da 256 bit nel cookie (`httpOnly`, `SameSite=Lax`, `Secure` fuori dallo sviluppo). Nel database c'è solo il suo hash SHA-256: chi legge la tabella non può impersonare nessuno.
 - **Tentativi limitati:** dopo 5 password sbagliate per la stessa email, o 20 dallo stesso indirizzo, il login si blocca per 15 minuti.
+- **Cambio password:** dal profilo, con la password attuale; le altre sessioni aperte vengono chiuse.
 - **Header di sicurezza:** Content Security Policy con nonce, protezione dal clickjacking, `nosniff`. La protezione CSRF è quella integrata in SvelteKit.
 - **Dati isolati:** ogni query su esami e tentativi è filtrata per l'utente autenticato e ogni pagina riservata controlla la sessione, non solo il layout.
 
@@ -129,6 +132,7 @@ L'autenticazione è scritta senza librerie esterne, usando solo `node:crypto`.
 | ----------------- | -------------------------- |
 | `npm run dev`     | Server di sviluppo         |
 | `npm run check`   | Controllo dei tipi (JSDoc) |
+| `npm test`        | Test unitari (Vitest)      |
 | `npm run lint`    | Prettier ed ESLint         |
 | `npm run format`  | Formattazione automatica   |
 | `npm run build`   | Build di produzione (Node) |

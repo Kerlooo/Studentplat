@@ -39,6 +39,8 @@ Each user only sees and edits their own data. The project is meant to run locall
 - **Exam calendar.** Monthly view to schedule, move or clear an exam session, record the outcome and create new exams on the spot.
 - **Overview.** Your next three exam sessions and the credits earned against your degree total, as soon as you log in.
 - **JSON import.** Bring in all your passed or upcoming exams at once instead of entering them one by one.
+- **Data export.** Download your passed exams, upcoming exams or your whole profile as JSON from the profile page, in the same format as the import, so it can be imported again.
+- **Exam sessions in your calendar.** Download your planned exam sessions as an iCalendar (.ics) file to open in Google Calendar, Apple Calendar or Outlook.
 - **Shared catalogue.** Exams (name + credits) live in a common catalogue: whoever adds "Analisi matematica I, 12 CFU" makes it available to everyone, while grades and dates stay private.
 - **Admin panel.** Site statistics, user management (role, closing sessions, deletion) and catalogue management, with merging of duplicates.
 - **Italian and English.** The whole interface in both languages, with an always-visible switcher.
@@ -120,6 +122,7 @@ Authentication is written without external libraries, using only `node:crypto`.
 - **Passwords:** scrypt hash with a random salt, constant-time comparison. Login takes the same time even when the email does not exist, so it does not reveal who is registered.
 - **Sessions:** 256-bit random token in the cookie (`httpOnly`, `SameSite=Lax`, `Secure` outside development). The database only stores its SHA-256 hash: whoever reads the table cannot impersonate anyone.
 - **Limited attempts:** after 5 wrong passwords for the same email, or 20 from the same address, login is blocked for 15 minutes.
+- **Password change:** from the profile, with the current password; all other open sessions are signed out.
 - **Security headers:** Content Security Policy with nonces, clickjacking protection, `nosniff`. CSRF protection is SvelteKit's built-in one.
 - **Isolated data:** every query on exams and attempts is filtered by the authenticated user, and every restricted page checks the session, not just the layout.
 
@@ -129,6 +132,7 @@ Authentication is written without external libraries, using only `node:crypto`.
 | ----------------- | ----------------------- |
 | `npm run dev`     | Development server      |
 | `npm run check`   | Type checking (JSDoc)   |
+| `npm test`        | Unit tests (Vitest)     |
 | `npm run lint`    | Prettier and ESLint     |
 | `npm run format`  | Automatic formatting    |
 | `npm run build`   | Production build (Node) |
