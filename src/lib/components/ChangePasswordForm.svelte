@@ -83,7 +83,7 @@
 				{t('profile.password.submit')}
 			</button>
 			<p class="change-password-status" role="status">
-				{#if changed && !pending}{t('profile.password.changed')}{/if}
+				{#if changed && !pending}<span class="stamp">{t('profile.password.changed')}</span>{/if}
 			</p>
 		</div>
 	</form>
@@ -128,9 +128,8 @@
 		gap: var(--space-4) var(--space-6);
 	}
 
+	/* Conferma come in ProfileForm: timbro condiviso (.stamp in app.css) */
 	.change-password-status {
 		min-width: 0;
-		font-weight: var(--weight-semibold);
-		color: var(--color-ink);
 	}
 </style>

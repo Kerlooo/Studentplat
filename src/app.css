@@ -378,6 +378,40 @@ a {
 	font-weight: var(--weight-semibold);
 }
 
+/*
+ * Conferma di un salvataggio riuscito (profilo, password) come timbro della
+ * segreteria: cornice doppia in inchiostro, leggermente storta. Compare con
+ * una pressione breve, perche' risponde all'azione di salvare.
+ */
+.stamp {
+	display: inline-block;
+	padding: var(--space-1) var(--space-3);
+	border: 3px double var(--color-ink);
+	border-radius: var(--radius-sm);
+	color: var(--color-ink);
+	font-weight: var(--weight-bold);
+	line-height: var(--leading-snug);
+	transform: rotate(-2deg);
+	animation: stamp-press var(--duration-mark) var(--ease-out);
+}
+
+@keyframes stamp-press {
+	from {
+		opacity: 0;
+		transform: rotate(-2deg) scale(1.25);
+	}
+	to {
+		opacity: 1;
+		transform: rotate(-2deg) scale(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stamp {
+		animation: none;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,

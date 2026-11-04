@@ -118,7 +118,7 @@
 			{t('profile.submit')}
 		</button>
 		<p class="profile-form-status" role="status">
-			{#if saved && !pending}<span class="profile-form-stamp">{t('profile.saved')}</span>{/if}
+			{#if saved && !pending}<span class="stamp">{t('profile.saved')}</span>{/if}
 		</p>
 	</div>
 </form>
@@ -166,41 +166,8 @@
 		padding-top: var(--space-2);
 	}
 
+	/* Conferma di salvataggio: timbro condiviso (.stamp in app.css) */
 	.profile-form-status {
 		min-width: 0;
-	}
-
-	/*
-	 * Conferma di salvataggio come timbro della segreteria: cornice doppia
-	 * in inchiostro, leggermente storta. Compare con una pressione breve,
-	 * l'unico movimento del form, perche' risponde all'azione di salvare.
-	 */
-	.profile-form-stamp {
-		display: inline-block;
-		padding: var(--space-1) var(--space-3);
-		border: 3px double var(--color-ink);
-		border-radius: var(--radius-sm);
-		color: var(--color-ink);
-		font-weight: var(--weight-bold);
-		line-height: var(--leading-snug);
-		transform: rotate(-2deg);
-		animation: stamp-press var(--duration-mark) var(--ease-out);
-	}
-
-	@keyframes stamp-press {
-		from {
-			opacity: 0;
-			transform: rotate(-2deg) scale(1.25);
-		}
-		to {
-			opacity: 1;
-			transform: rotate(-2deg) scale(1);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.profile-form-stamp {
-			animation: none;
-		}
 	}
 </style>
