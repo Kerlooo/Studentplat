@@ -337,6 +337,13 @@
 			"notesHint": "Facoltative, al massimo {max} caratteri.",
 			"submit": "Salva esito",
 			"cancel": "Annulla"
+		},
+		"export": {
+			"link": "Esporta appelli (.ics)",
+			"hint": "Scarica gli appelli fissati e non ancora superati in un file da aggiungere a Google Calendar, Apple Calendar o Outlook.",
+			"calendarName": "Appelli Studentplat",
+			"summary": "{name} ({cfu} CFU)",
+			"difficulty": "Difficoltà: {level}"
 		}
 	},
 	"grades": {

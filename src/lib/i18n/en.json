@@ -337,6 +337,13 @@
 			"notesHint": "Optional, up to {max} characters.",
 			"submit": "Save result",
 			"cancel": "Cancel"
+		},
+		"export": {
+			"link": "Export exam dates (.ics)",
+			"hint": "Download the scheduled exams you have not passed yet as a file to add to Google Calendar, Apple Calendar or Outlook.",
+			"calendarName": "Studentplat exams",
+			"summary": "{name} ({cfu} CFU)",
+			"difficulty": "Difficulty: {level}"
 		}
 	},
 	"grades": {

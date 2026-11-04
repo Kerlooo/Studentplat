@@ -3,6 +3,7 @@
 	import { getDateFormat, getT } from '#lib/i18n/context.js';
 	import { formatMonth, parseMonth, shiftMonth } from '#lib/calendar.js';
 	import { isPassing } from '#lib/grade-rules.js';
+	import CalendarExport from '#lib/components/CalendarExport.svelte';
 	import CalendarMonth from '#lib/components/CalendarMonth.svelte';
 	import ExamPicker from '#lib/components/ExamPicker.svelte';
 	import Modal from '#lib/components/Modal.svelte';
@@ -97,6 +98,8 @@
 			onselect={openDay}
 		/>
 	</div>
+
+	<CalendarExport href={resolve('/dashboard/calendar/export.ics')} />
 </section>
 
 <Modal bind:open={dialogOpen} labelledby="day-dialog-title">
