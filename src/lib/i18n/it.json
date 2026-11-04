@@ -194,6 +194,22 @@
 			"title": "Importa esami",
 			"textAll": "Carica tutti insieme, incollando un elenco JSON, gli esami che hai già sostenuto oppure quelli che devi ancora sostenere."
 		},
+		"password": {
+			"title": "Cambia password",
+			"text": "Dopo il cambio resti connesso su questo dispositivo; dagli altri dovrai accedere di nuovo con la nuova password.",
+			"current": "Password attuale",
+			"new": "Nuova password",
+			"confirm": "Conferma nuova password",
+			"submit": "Cambia password",
+			"changed": "Password cambiata.",
+			"errors": {
+				"currentRequired": "Inserisci la password attuale.",
+				"currentWrong": "La password attuale non è corretta.",
+				"newRequired": "Inserisci la nuova password.",
+				"confirmRequired": "Ripeti la nuova password.",
+				"sameAsCurrent": "La nuova password deve essere diversa da quella attuale."
+			}
+		},
 		"delete": {
 			"title": "Elimina account",
 			"text": "Cancella il tuo account e tutti i tuoi dati da Studentplat. L'operazione non si può annullare.",

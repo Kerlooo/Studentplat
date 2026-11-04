@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { getT } from '#lib/i18n/context.js';
 	import ProfileForm from '#lib/components/ProfileForm.svelte';
+	import ChangePasswordForm from '#lib/components/ChangePasswordForm.svelte';
 	import DeleteAccountForm from '#lib/components/DeleteAccountForm.svelte';
 
 	/** @type {import('./$types').PageProps} */
@@ -21,6 +22,8 @@
 	);
 
 	let confirmDelete = $derived(!!form && 'action' in form && form.action === 'confirmDelete');
+	let passwordErrors = $derived(form && 'passwordErrors' in form ? form.passwordErrors : undefined);
+	let passwordChanged = $derived(!!(form && 'passwordChanged' in form && form.passwordChanged));
 	let deleteErrors = $derived(form && 'deleteErrors' in form ? form.deleteErrors : undefined);
 </script>
 
@@ -49,6 +52,8 @@
 			{t('profile.import.open')}
 		</a>
 	</section>
+
+	<ChangePasswordForm errors={passwordErrors} changed={passwordChanged} />
 
 	<DeleteAccountForm
 		cancelHref={resolve('/dashboard/profile')}

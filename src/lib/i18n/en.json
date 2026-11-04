@@ -194,6 +194,22 @@
 			"title": "Import exams",
 			"textAll": "Add many exams at once by pasting a JSON list, either the ones you've already taken or the ones still ahead of you."
 		},
+		"password": {
+			"title": "Change password",
+			"text": "After the change you stay signed in on this device; on other devices you will need to sign in again with the new password.",
+			"current": "Current password",
+			"new": "New password",
+			"confirm": "Confirm new password",
+			"submit": "Change password",
+			"changed": "Password changed.",
+			"errors": {
+				"currentRequired": "Enter your current password.",
+				"currentWrong": "The current password is incorrect.",
+				"newRequired": "Enter the new password.",
+				"confirmRequired": "Repeat the new password.",
+				"sameAsCurrent": "The new password must be different from the current one."
+			}
+		},
 		"delete": {
 			"title": "Delete account",
 			"text": "Delete your account and all your data from Studentplat. This cannot be undone.",

@@ -137,6 +137,41 @@ export function startSessionCleanup() {
 	sessionCleanupTimer.unref();
 }
 
+/**
+ * Cambia la password e, nella stessa transazione, chiude tutte le altre sessioni
+ * dell'utente: resta valida solo quella con cui ha fatto il cambio.
+ * Il token arriva in chiaro dal cookie; qui si confronta solo il suo SHA-256.
+ * @param {number} userId
+ * @param {string} newPassword
+ * @param {string | undefined} currentToken token della sessione da mantenere
+ * @returns {Promise<boolean>} false se l'utente non esiste
+ */
+export async function changePassword(userId, newPassword, currentToken) {
+	const passwordHash = await hashPassword(newPassword);
+	const conn = await db.getConnection();
+	try {
+		await conn.beginTransaction();
+		const [result] = /** @type {[import('mysql2').ResultSetHeader, unknown]} */ (
+			await conn.execute('UPDATE users SET password_hash = ? WHERE id = ?', [passwordHash, userId])
+		);
+		if (currentToken) {
+			await conn.execute('DELETE FROM sessions WHERE user_id = ? AND id <> ?', [
+				userId,
+				hashToken(currentToken)
+			]);
+		} else {
+			await conn.execute('DELETE FROM sessions WHERE user_id = ?', [userId]);
+		}
+		await conn.commit();
+		return result.affectedRows > 0;
+	} catch (err) {
+		await conn.rollback();
+		throw err;
+	} finally {
+		conn.release();
+	}
+}
+
 /** @param {string} token */
 export async function invalidateSession(token) {
 	await db.execute('DELETE FROM sessions WHERE id = ?', [hashToken(token)]);
