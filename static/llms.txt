@@ -18,7 +18,7 @@ Important notes:
 - [Transcript](/dashboard/exams): The student's transcript ("Libretto"): every exam with credits, status (to take, passed with grade and date, not passed), planned exam session, lecturer, personal difficulty (easy, medium, hard, only if set) and number of attempts. Passed exams come first, in date order. Each exam expands to edit the lecturer and the personal difficulty, see and delete attempts, and open the calendar on the exam's month (login required).
 - [Statistics](/dashboard/stats): Statistics on passed exams: arithmetic and credit-weighted averages (30L counts as 31), graduation base (weighted average x 110 / 30, one decimal), exams passed and still to take, credits earned out of the degree's total, highest and lowest grade, number of cum laude grades, grade distribution in bands (18-20, 21-23, 24-26, 27-29, 30, 30L), attempt outcomes (passed, withdrawn or absent, failed, declined) with the share of exams passed at the first attempt, and a chart of each passed exam's grade in date order with the cumulative weighted average (the same data is also in a table for screen readers). Without passed exams it links to the transcript (login required).
 - [Calendar](/dashboard/calendar): Monthly calendar of the student's exam sessions and results (`?month=YYYY-MM`, default current month). Selecting a day lets the student schedule an exam from the shared catalogue, move an exam already in their transcript to that day, remove it from the day, create a new catalogue exam, or record the result of an exam on that day (grade 1-30 or 30L, withdrawn/absent, declined grade, notes). Scheduling, moving or creating an exam can also set its personal difficulty (optional; leaving it out keeps the one already saved). Days with a result show the grade; exams with a difficulty are marked with its colour (login required).
-- [Profile](/dashboard/profile): Nickname, degree programme, university and total credits of the degree, with a link to the import page, a section to change the password (other sessions are signed out) and a section to permanently delete the account after re-entering the password (not available to administrators; login required).
+- [Profile](/dashboard/profile): Nickname, degree programme, university and total credits of the degree, with a link to the import page, a section to download the student's data as JSON (see below), a section to change the password (other sessions are signed out) and a section to permanently delete the account after re-entering the password (not available to administrators; login required).
 - [Import exams](/dashboard/profile/import): Two tabs (`?tab=passed`, default, and `?tab=planned`). Past exams adds past exam attempts to the transcript from a pasted JSON list; upcoming exams adds exams still to take to the transcript, with an optional planned date. Each tab shows the format description and a copyable example (login required, see below).
 - Admin panel (`/admin`): reserved to site administrators; other users get a 404.
 
@@ -61,6 +61,12 @@ Adds exams still to take to the transcript:
 - `name` and `cfu` as above; the same exam (case- and accent-insensitive name plus credits) can appear only once in the list.
 - Optional: `date` (planned exam date `YYYY-MM-DD`, any valid date, or `null`), `teacher` (up to 150 characters), `difficulty` (`"easy"`, `"medium"`, `"hard"` or `null`).
 - If any item is invalid nothing is saved. Exams already in the transcript are skipped and left unchanged (counted as already present).
+
+## Exporting data
+
+Both downloads require login and use the student's own data only.
+
+- `GET /dashboard/profile/export?kind=passed|planned|all` (default `all`): JSON file. `passed` is one item per recorded attempt and `planned` lists the transcript exams not passed yet; both use exactly the import formats above (grade 31 written as `"30L"`, withdrawn as `null`, optional fields only when set), so they can be imported again as they are (import `planned` first to keep planned dates of exams already attempted). `all` is an object `{ "app": "Studentplat", "version": 1, "exportedAt", "profile": { name, email, nickname, degreeCourse, university, totalCfu }, "passed": [...], "planned": [...] }`.
 
 ## Docs
 

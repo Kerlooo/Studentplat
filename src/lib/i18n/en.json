@@ -194,6 +194,18 @@
 			"title": "Import exams",
 			"textAll": "Add many exams at once by pasting a JSON list, either the ones you've already taken or the ones still ahead of you."
 		},
+		"export": {
+			"title": "Export your data",
+			"text": "Download a copy of your data in JSON format.",
+			"reimport": "The past and upcoming exam files use the same format as the import: you can upload them again as they are from the import page. If you upload both, start with the upcoming exams so planned dates are kept for exams you have already attempted.",
+			"listLabel": "Files to download",
+			"all": "Download all data",
+			"allHint": "Profile, past exams and upcoming exams in a single file.",
+			"passed": "Download past exams",
+			"passedHint": "Every recorded attempt, with date, grade and any notes.",
+			"planned": "Download upcoming exams",
+			"plannedHint": "Exams in your transcript not passed yet, with the planned exam date."
+		},
 		"password": {
 			"title": "Change password",
 			"text": "After the change you stay signed in on this device; on other devices you will need to sign in again with the new password.",

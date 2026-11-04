@@ -194,6 +194,18 @@
 			"title": "Importa esami",
 			"textAll": "Carica tutti insieme, incollando un elenco JSON, gli esami che hai già sostenuto oppure quelli che devi ancora sostenere."
 		},
+		"export": {
+			"title": "Esporta i tuoi dati",
+			"text": "Scarica una copia dei tuoi dati in formato JSON.",
+			"reimport": "I file degli esami sostenuti e di quelli da sostenere hanno lo stesso formato dell'importazione: puoi ricaricarli così come sono dalla pagina d'importazione. Se li carichi entrambi, parti dagli esami da sostenere: così gli appelli previsti restano anche per gli esami già tentati.",
+			"listLabel": "File da scaricare",
+			"all": "Scarica tutti i dati",
+			"allHint": "Profilo, esami sostenuti ed esami da sostenere in un unico file.",
+			"passed": "Scarica gli esami sostenuti",
+			"passedHint": "Ogni tentativo registrato, con data, voto ed eventuali note.",
+			"planned": "Scarica gli esami da sostenere",
+			"plannedHint": "Gli esami del libretto non ancora superati, con l'appello previsto."
+		},
 		"password": {
 			"title": "Cambia password",
 			"text": "Dopo il cambio resti connesso su questo dispositivo; dagli altri dovrai accedere di nuovo con la nuova password.",

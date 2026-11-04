@@ -3,6 +3,7 @@
 	import { getT } from '#lib/i18n/context.js';
 	import ProfileForm from '#lib/components/ProfileForm.svelte';
 	import ChangePasswordForm from '#lib/components/ChangePasswordForm.svelte';
+	import DataExport from '#lib/components/DataExport.svelte';
 	import DeleteAccountForm from '#lib/components/DeleteAccountForm.svelte';
 
 	/** @type {import('./$types').PageProps} */
@@ -52,6 +53,8 @@
 			{t('profile.import.open')}
 		</a>
 	</section>
+
+	<DataExport exportPath={resolve('/dashboard/profile/export')} />
 
 	<ChangePasswordForm errors={passwordErrors} changed={passwordChanged} />
 
