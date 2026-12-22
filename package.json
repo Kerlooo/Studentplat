@@ -40,6 +40,6 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
-		"mysql2": "^3.24.6"
+		"mysql2": "^3.25.0"
 	}
 }
